@@ -1,5 +1,6 @@
 const jwt=require('jsonwebtoken');
-const secretKey='mysecretkey';
+require('dotenv').config();
+const secretKey=process.env.secretKey;
 const generateToken=(payload)=>{
     return jwt.sign(payload,secretKey,{expiresIn:'1h'});
 };
