@@ -1,11 +1,12 @@
 const express=require('express');
+require('dotenv').config();
 const mongoose=require('mongoose');
 const taskRoutes=require('./routes/task');
 const userRoutes=require('./routes/user');
 const app=express();
 app.use(express.json());
 
-const MONGO_URI='mongodb+srv://nikhil2000soni_db_user:DuhAKl38DKXMXDbo@cluster0.ozmvis8.mongodb.net/?appName=Cluster0';
+const MONGO_URI=process.env.MONGO_URI;
 mongoose.connect(MONGO_URI,{
 }).then(()=>{
     console.log('connected to the db')
